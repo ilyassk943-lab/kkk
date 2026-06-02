@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dar Tacos &amp; Pizza — Casablanca</title>
+  <meta name="description" content="Dar Tacos &amp; Pizza à Casablanca — tacos marocain, pizza, sandwichs, burgers, paninis et desserts. Commandez via WhatsApp." />
+  <meta name="theme-color" content="#07070a" />
+  <link rel="canonical" href="https://example.com" />
+
+  <!-- SEO Open Graph -->
+  <meta property="og:title" content="Dar Tacos &amp; Pizza — Casablanca" />
+  <meta property="og:description" content="Tacos marocain premium &amp; pizzas à Casablanca. Commandez en ligne via WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_MA" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Accessibility skip link -->
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to content</a>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Dar Tacos & Pizza">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Dar Tacos &amp; Pizza</strong>
+          <span data-i18n="location" data-fr="Casablanca, Maroc" data-ar="كازابلانكا، المغرب">Casablanca, Maroc</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" data-i18n="nav_home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="#menu" data-i18n="nav_menu" data-fr="Menu" data-ar="المنيو">Menu</a>
+        <a href="#about" data-i18n="nav_about" data-fr="À propos" data-ar="من نحن">À propos</a>
+        <a href="#gallery" data-i18n="nav_gallery" data-fr="Galerie" data-ar="الصور">Galerie</a>
+        <a href="#contact" data-i18n="nav_contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Theme toggle" aria-pressed="false" title="Dark / Light">
+          <span aria-hidden="true">🌙</span>
+        </button>
+        <a class="primary-btn" href="#menu" id="orderNow" data-i18n="order_now" data-fr="Commander maintenant" data-ar="اطلب الآن">Commander maintenant</a>
+        <button class="icon-btn" id="cartOpen" type="button" aria-label="Open cart" title="Panier">
+          🛒
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" data-open="false" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Votre Panier</h3>
+      <button class="drawer-close" id="cartClose" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+    <div class="drawer-foot">
+      <div class="summary">
+        <div class="summary-row"><span>Sous-total</span><strong id="cartSubtotal">0 MAD</strong></div>
+        <div class="summary-row"><span>Total estimé</span><strong class="summary-total" id="cartTotal">0 MAD</strong></div>
+      </div>
+      <div class="checkout-row">
+        <a class="wa-btn" id="whatsappCheckout" href="#" target="_blank" rel="noopener">
+          <span aria-hidden="true">💬</span>
+          <span data-i18n="checkout_wa" data-fr="Paiement via WhatsApp" data-ar="الدفع عبر واتساب">Paiement via WhatsApp</span>
+        </a>
+        <button class="ghost-btn" type="button" id="clearCartBtn">
+          <span data-i18n="clear" data-fr="Vider" data-ar="مسح">Vider</span>
+        </button>
+      </div>
+      <div style="color:var(--muted);font-size:12px;line-height:1.6">
+        <span data-i18n="wa_note" data-fr="Note : commande pré-remplie. Confirmez votre adresse et vos détails." data-ar="ملاحظة: الطلب جاهز. أكد العنوان والبيانات." >Note : commande pré-remplie. Confirmez votre adresse et vos détails.</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- Home -->
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div class="hero-card" data-animate>
+          <div class="hero-media" aria-label="Food photography">
+            <!-- Background image handled via CSS for fast loading -->
+          </div>
+          <div class="hero-content">
+            <div class="badge-row">
+              <span class="badge"><i aria-hidden="true"></i> Tacos Marocain Premium</span>
+              <span class="badge"><i aria-hidden="true"></i> Pizzas &amp; Burgers</span>
+              <span class="badge"><i aria-hidden="true"></i> Desserts Maison</span>
+            </div>
+
+            <h1 class="h-title" data-i18n="hero_title" data-fr="Le goût du Maroc, dans chaque bouchée" data-ar="طعم المغرب في كل لقمة">
+              Le goût du Maroc, dans chaque bouchée
+            </h1>
+
+            <p class="h-sub" data-i18n="hero_sub" data-fr="Casablanca — une expérience luxe, rapide et authentique. Commandez maintenant et dégustez à la maison." data-ar="كازابلانكا — تجربة فاخرة، سريعة وأصيلة. اطلب الآن واستمتع في البيت.">
+              Casablanca — une expérience luxe, rapide et authentique. Commandez maintenant et dégustez à la maison.
+            </p>
+
+            <div class="hero-actions">
+              <button class="primary-btn" type="button" onclick="document.querySelector('#menu')?.scrollIntoView({behavior:'smooth'})" data-i18n="cta_order" data-fr="Commander maintenant" data-ar="اطلب الآن">
+                Commander maintenant
+              </button>
+              <a class="secondary-btn" href="#menu" data-i18n="cta_view_menu" data-fr="Voir le menu" data-ar="عرض المنيو">Voir le menu</a>
+              <a class="secondary-btn" href="#contact" data-i18n="cta_contact" data-fr="Nous contacter" data-ar="اتصل بنا">Nous contacter</a>
+            </div>
+
+            <div class="hero-stats" aria-label="Highlights">
+              <div class="stat" data-animate>
+                <strong>80–150 MAD</strong>
+                <span data-i18n="stat_price" data-fr="par repas" data-ar="لكل وجبة">par repas</span>
+              </div>
+              <div class="stat" data-animate>
+                <strong>Service rapide</strong>
+                <span data-i18n="stat_delivery" data-fr="Livraison &amp; retrait" data-ar="توصيل و استلام">Livraison &amp; retrait</span>
+              </div>
+              <div class="stat" data-animate>
+                <strong>Qualité premium</strong>
+                <span data-i18n="stat_quality" data-fr="Photos &amp; ingrédients" data-ar="صور ومكونات">Photos &amp; ingrédients</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured / Best sellers / Offers (compact side panel) -->
+        <aside class="side-panel" data-animate aria-label="Featured">
+          <div class="panel-title">
+            <h3 data-i18n="panel_featured" data-fr="Nos incontournables" data-ar="أطباقنا المميزة">Nos incontournables</h3>
+            <span data-i18n="panel_note" data-fr="Sélection du jour" data-ar="اختيار اليوم">Sélection du jour</span>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-thumb"><img alt="Tacos" src="https://images.unsplash.com/photo-1548365328-8b849e9f0a9d?auto=format&fit=crop&w=500&q=70" loading="lazy" /></div>
+              <div>
+                <strong>Tacos Marocain</strong>
+                <p data-i18n="feat1" data-fr="Poulet épicé, sauce maison" data-ar="دجاج متبّل وصلصة منزلية">Poulet épicé, sauce maison</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-thumb"><img alt="Pizza" src="https://images.unsplash.com/photo-1601924638867-3ec5d6c4f6b8?auto=format&fit=crop&w=500&q=70" loading="lazy" /></div>
+              <div>
+                <strong>Pizza Signature</strong>
+                <p data-i18n="feat2" data-fr="Fromage fondant &amp; herbes" data-ar="جبن ذائب وأعشاب">Fromage fondant &amp; herbes</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-thumb"><img alt="Dessert" src="https://images.unsplash.com/photo-1542826438-bd32f43f9d6e?auto=format&fit=crop&w=500&q=70" loading="lazy" /></div>
+              <div>
+                <strong>Desserts Maison</strong>
+                <p data-i18n="feat3" data-fr="Chocolat, amande, miel" data-ar="شوكولاتة، لوز، عسل">Chocolat, amande, miel</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="panel-title" style="margin-bottom:8px">
+              <h3 data-i18n="offers" data-fr="Offres" data-ar="العروض">Offres</h3>
+              <span>🔥</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="cart-item" style="grid-template-columns:1fr;">
+                <strong style="font-size:14px">-10% sur les commandes dès 2 plats</strong>
+                <span style="color:var(--muted);font-size:12px;margin-top:4px">Applicable (placeholder) — commande via WhatsApp.</span>
+              </div>
+              <div class="cart-item" style="grid-template-columns:1fr;">
+                <strong style="font-size:14px">Boisson offerte (selon stock)</strong>
+                <span style="color:var(--muted);font-size:12px;margin-top:4px">Demandez au moment de confirmer.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section container" aria-label="Featured products">
+      <div class="section-head" data-animate>
+        <div>
+          <h2 data-i18n="featured_title" data-fr="Produits vedettes" data-ar="الأكثر طلبًا">Produits vedettes</h2>
+          <p data-i18n="featured_sub" data-fr="Choisissez vos favoris — ajoutez au panier et confirmez via WhatsApp." data-ar="اختر مفضلاتك — أضف للسلّة ثم أكد عبر واتساب.">
+            Choisissez vos favoris — ajoutez au panier et confirmez via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="featuredGrid">
+        <article class="card product" data-animate data-category="Tacos Marocain" data-id="tacos_marr_1" data-price="95">
+          <div class="product-media">
+            <img alt="Tacos Marocain" loading="lazy" src="https://images.unsplash.com/photo-1604908177522-040cd0f4f2c8?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Tacos Marocain - Poulet Épicé</h3>
+            <p class="product-desc">Poulet mariné, épices marocaines, sauce maison, salade fraîche.</p>
+            <div class="price-row"><div class="price">95 MAD</div><button class="add-btn" type="button" data-id="tacos_marr_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Pizza" data-id="pizza_sig_1" data-price="120">
+          <div class="product-media">
+            <img alt="Pizza" loading="lazy" src="https://images.unsplash.com/photo-1548365328-8b849e9f0a9d?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Pizza Signature - Marocaine Gold</h3>
+            <p class="product-desc">Fromage fondant, légumes grillés, touche d’harissa douce.</p>
+            <div class="price-row"><div class="price">120 MAD</div><button class="add-btn" type="button" data-id="pizza_sig_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Burgers" data-id="burger_class_1" data-price="110">
+          <div class="product-media">
+            <img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Burger Deluxe - Double Cheese</h3>
+            <p class="product-desc">Viande grillée, cheddar, sauce maison, oignons croustillants.</p>
+            <div class="price-row"><div class="price">110 MAD</div><button class="add-btn" type="button" data-id="burger_class_1">Ajouter</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Menu with filters + categories -->
+    <section class="section container" id="menu" aria-label="Menu">
+      <div class="section-head" data-animate>
+        <div>
+          <h2 data-i18n="menu_title" data-fr="Menu" data-ar="المنيو">Menu</h2>
+          <p data-i18n="menu_sub" data-fr="Filtres par catégorie. Ajoutez au panier, ajustez la quantité, puis commandez via WhatsApp." data-ar="فلترة حسب الفئة. أضف للسلّة وعدّل الكمية ثم اطلب عبر واتساب.">
+            Filtres par catégorie. Ajoutez au panier, ajustez la quantité, puis commandez via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="menu-controls" data-animate role="tablist" aria-label="Category filters">
+        <button class="pill" data-cat="all" data-active="true" type="button">Tous</button>
+        <button class="pill" data-cat="Tacos Marocain" data-active="false" type="button">Tacos Marocain</button>
+        <button class="pill" data-cat="Pizza" data-active="false" type="button">Pizza</button>
+        <button class="pill" data-cat="Sandwichs" data-active="false" type="button">Sandwichs</button>
+        <button class="pill" data-cat="Burgers" data-active="false" type="button">Burgers</button>
+        <button class="pill" data-cat="Paninis" data-active="false" type="button">Paninis</button>
+        <button class="pill" data-cat="Boissons" data-active="false" type="button">Boissons</button>
+        <button class="pill" data-cat="Desserts" data-active="false" type="button">Desserts</button>
+      </div>
+
+      <div class="grid-4" style="margin-top:14px" id="menuGrid">
+        <!-- Tacos Marocain -->
+        <article class="card product" data-animate data-category="Tacos Marocain" data-id="tacos_marr_1" data-price="95">
+          <div class="product-media"><img alt="Tacos" loading="lazy" src="https://images.unsplash.com/photo-1604908177522-040cd0f4f2c8?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Tacos Marocain - Poulet Épicé</h3>
+            <p class="product-desc">Poulet mariné, épices marocaines, sauce maison, salade fraîche.</p>
+            <div class="price-row"><div class="price">95 MAD</div><button class="add-btn" type="button" data-id="tacos_marr_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Tacos Marocain" data-id="tacos_marr_2" data-price="105">
+          <div class="product-media"><img alt="Tacos" loading="lazy" src="https://images.unsplash.com/photo-1604382354936-07c5f1c4c62e?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Tacos Marocain - Agneau &amp; Harissa</h3>
+            <p class="product-desc">Agneau tendre, harissa douce, oignons confits, persil.</p>
+            <div class="price-row"><div class="price">105 MAD</div><button class="add-btn" type="button" data-id="tacos_marr_2">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Pizza -->
+        <article class="card product" data-animate data-category="Pizza" data-id="pizza_sig_1" data-price="120">
+          <div class="product-media"><img alt="Pizza" loading="lazy" src="https://images.unsplash.com/photo-1548365328-8b849e9f0a9d?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Pizza Signature - Marocaine Gold</h3>
+            <p class="product-desc">Fromage fondant, légumes grillés, touche d’harissa douce.</p>
+            <div class="price-row"><div class="price">120 MAD</div><button class="add-btn" type="button" data-id="pizza_sig_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Pizza" data-id="pizza_veg_1" data-price="105">
+          <div class="product-media"><img alt="Pizza" loading="lazy" src="https://images.unsplash.com/photo-1590947132387-155cc3b2f58a?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Pizza Veggie - Jardin d’Épices</h3>
+            <p class="product-desc">Courgettes, poivrons, olives, herbes fraîches, sauce tomate.</p>
+            <div class="price-row"><div class="price">105 MAD</div><button class="add-btn" type="button" data-id="pizza_veg_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Sandwichs -->
+        <article class="card product" data-animate data-category="Sandwichs" data-id="sand_chic_1" data-price="85">
+          <div class="product-media"><img alt="Sandwich" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Sandwich Chicken - Sauce Maison</h3>
+            <p class="product-desc">Poulet croustillant, sauce creamy, pickles, salade.</p>
+            <div class="price-row"><div class="price">85 MAD</div><button class="add-btn" type="button" data-id="sand_chic_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Sandwichs" data-id="sand_kofta_1" data-price="95">
+          <div class="product-media"><img alt="Sandwich" loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Sandwich Kofta - Épices &amp; Oignon</h3>
+            <p class="product-desc">Kofta grillée, oignons caramélisés, sauce harissa.</p>
+            <div class="price-row"><div class="price">95 MAD</div><button class="add-btn" type="button" data-id="sand_kofta_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Burgers -->
+        <article class="card product" data-animate data-category="Burgers" data-id="burger_class_1" data-price="110">
+          <div class="product-media"><img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Burger Deluxe - Double Cheese</h3>
+            <p class="product-desc">Viande grillée, cheddar, sauce maison, oignons croustillants.</p>
+            <div class="price-row"><div class="price">110 MAD</div><button class="add-btn" type="button" data-id="burger_class_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Burgers" data-id="burger_spicy_1" data-price="120">
+          <div class="product-media"><img alt="Burger" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Burger Spicy - Harissa Rouge</h3>
+            <p class="product-desc">Harissa rouge, cheddar, sauce piquante, crudités.</p>
+            <div class="price-row"><div class="price">120 MAD</div><button class="add-btn" type="button" data-id="burger_spicy_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Paninis -->
+        <article class="card product" data-animate data-category="Paninis" data-id="panini_tuna_1" data-price="80">
+          <div class="product-media"><img alt="Panini" loading="lazy" src="https://images.unsplash.com/photo-1540141719549-26e4b4f7f7f8?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Panini Thon - Herbes &amp; Citron</h3>
+            <p class="product-desc">Thon, citron, herbes fraîches, salade croquante.</p>
+            <div class="price-row"><div class="price">80 MAD</div><button class="add-btn" type="button" data-id="panini_tuna_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Paninis" data-id="panini_chic_1" data-price="90">
+          <div class="product-media"><img alt="Panini" loading="lazy" src="https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Panini Poulet - Crème Paprika</h3>
+            <p class="product-desc">Poulet, crème paprika, poivrons grillés, fromage.</p>
+            <div class="price-row"><div class="price">90 MAD</div><button class="add-btn" type="button" data-id="panini_chic_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Boissons -->
+        <article class="card product" data-animate data-category="Boissons" data-id="drink_morocco_1" data-price="35">
+          <div class="product-media"><img alt="Boisson" loading="lazy" src="https://images.unsplash.com/photo-1528823872057-9c018a7e7f9a?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Thé à la Menthe (Verre)</h3>
+            <p class="product-desc">Thé marocain authentique — servi bien chaud.</p>
+            <div class="price-row"><div class="price">35 MAD</div><button class="add-btn" type="button" data-id="drink_morocco_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Boissons" data-id="drink_cola_1" data-price="25">
+          <div class="product-media"><img alt="Boisson" loading="lazy" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Soda (Canette)</h3>
+            <p class="product-desc">Frais et pétillant — choix de goûts (placeholder).</p>
+            <div class="price-row"><div class="price">25 MAD</div><button class="add-btn" type="button" data-id="drink_cola_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <!-- Desserts -->
+        <article class="card product" data-animate data-category="Desserts" data-id="dess_choco_1" data-price="55">
+          <div class="product-media"><img alt="Dessert" loading="lazy" src="https://images.unsplash.com/photo-1542826438-bd32f43f9d6e?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Fondant Chocolat</h3>
+            <p class="product-desc">Cœur coulant, chocolat intense, texture premium.</p>
+            <div class="price-row"><div class="price">55 MAD</div><button class="add-btn" type="button" data-id="dess_choco_1">Ajouter</button></div>
+          </div>
+        </article>
+
+        <article class="card product" data-animate data-category="Desserts" data-id="dess_orange_1" data-price="60">
+          <div class="product-media"><img alt="Dessert" loading="lazy" src="https://images.unsplash.com/photo-1505253216365-2b6a3a8b1bca?auto=format&fit=crop&w=1200&q=80" /></div>
+          <div class="product-body">
+            <h3 class="product-title">Tarte Citron - Style Marocain</h3>
+            <p class="product-desc">Zeste de citron, crème légère, finition dorée (placeholder).</p>
+            <div class="price-row"><div class="price">60 MAD</div><button class="add-btn" type="button" data-id="dess_orange_1">Ajouter</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About + Customer reviews -->
+    <section class="section container" id="about" aria-label="About">
+      <div class="section-head" data-animate>
+        <div>
+          <h2 data-i18n="about_title" data-fr="À propos" data-ar="من نحن">À propos</h2>
+          <p data-i18n="about_sub" data-fr="Dar Tacos &amp; Pizza propose une cuisine marocaine moderne : généreuse, authentique et soignée." data-ar="دار تاقوس و بيتزا تقدم مطبخًا مغربيًا حديثًا: سخاء، أصالة وعناية." >
+            Dar Tacos &amp; Pizza propose une cuisine marocaine moderne : généreuse, authentique et soignée.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="padding:16px" data-animate>
+          <h3 style="margin:0;font-family:var(--font2);font-size:18px">Ingrédients premium</h3>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;font-size:13px">
+            Viandes grillées, légumes frais, sauces maison — une expérience “80-150 MAD” digne d’une adresse premium.
+          </p>
+        </div>
+        <div class="card" style="padding:16px" data-animate>
+          <h3 style="margin:0;font-family:var(--font2);font-size:18px">Service rapide &amp; propre</h3>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;font-size:13px">
+            Commande WhatsApp, préparation soignée, packaging élégant.
+          </p>
+        </div>
+        <div class="card" style="padding:16px" data-animate>
+          <h3 style="margin:0;font-family:var(--font2);font-size:18px">Saveurs marocaines</h3>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;font-size:13px">
+            Tacos marocain, harissa, épices et finitions dorées.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="grid-3">
+        <div class="card review" data-animate>
+          <div class="meta"><span>🍽️ Review</span><span>⭐ 5.0</span></div>
+          <div class="stars">★★★★★</div>
+          <p>“Super qualité et goût authentique. Le menu donne vraiment envie.”</p>
+        </div>
+        <div class="card review" data-animate>
+          <div class="meta"><span>💛 Review</span><span>⭐ 4.9</span></div>
+          <div class="stars">★★★★★</div>
+          <p>“Pizzas excellentes, packaging premium. Commande rapide via WhatsApp.”</p>
+        </div>
+        <div class="card review" data-animate>
+          <div class="meta"><span>🔥 Review</span><span>⭐ 5.0</span></div>
+          <div class="stars">★★★★★</div>
+          <p>“Tacos marocain au top ! Sauce maison incroyable.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section container" id="gallery" aria-label="Gallery">
+      <div class="section-head" data-animate>
+        <div>
+          <h2 data-i18n="gallery_title" data-fr="Galerie" data-ar="الصور">Galerie</h2>
+          <p data-i18n="gallery_sub" data-fr="Photos professionnelles (placeholders) — remplacez-les par les vraies images de votre restaurant." data-ar="صور احترافية (بدائل) — استبدلها بصور مطعمك." >
+            Photos professionnelles (placeholders) — remplacez-les par les vraies images.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="g-item g-6" data-animate><img alt="Galerie 1" loading="lazy" src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=1600&q=80" /></div>
+        <div class="g-item g-3" data-animate><img alt="Galerie 2" loading="lazy" src="https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=1200&q=80" /></div>
+        <div class="g-item g-3" data-animate><img alt="Galerie 3" loading="lazy" src="https://images.unsplash.com/photo-1604908177522-040cd0f4f2c8?auto=format&fit=crop&w=1200&q=80" /></div>
+        <div class="g-item g-4" data-animate><img alt="Galerie 4" loading="lazy" src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=1200&q=80" /></div>
+        <div class="g-item g-4" data-animate><img alt="Galerie 5" loading="lazy" src="https://images.unsplash.com/photo-1590947132387-155cc3b2f58a?auto=format&fit=crop&w=1200&q=80" /></div>
+        <div class="g-item g-4" data-animate><img alt="Galerie 6" loading="lazy" src="https://images.unsplash.com/photo-1542826438-bd32f43f9d6e?auto=format&fit=crop&w=1200&q=80" /></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact" aria-label="Contact">
+      <div class="section-head" data-animate>
+        <div>
+          <h2 data-i18n="contact_title" data-fr="Contact" data-ar="تواصل معنا">Contact</h2>
+          <p data-i18n="contact_sub" data-fr="Casablanca — contactez-nous ou envoyez votre commande via WhatsApp." data-ar="كازابلانكا — راسلنا أو أرسل طلبك عبر واتساب." >
+            Casablanca — contactez-nous ou envoyez votre commande via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="form card" data-animate>
+          <div class="panel-title" style="margin-bottom:12px">
+            <h3 data-i18n="contact_info" data-fr="Infos" data-ar="المعلومات">Infos</h3>
+            <span>🇲🇦</span>
+          </div>
+
+          <div style="display:grid;gap:10px">
+            <div class="cart-item" style="grid-template-columns:1fr;">
+              <strong style="font-size:14px">📞 +212 6 00 00 00 00</strong>
+              <span style="color:var(--muted);font-size:12px">Téléphone marocain (placeholder)</span>
+            </div>
+            <div class="cart-item" style="grid-template-columns:1fr;">
+              <strong style="font-size:14px">🏙️ Casablanca, Maroc</strong>
+              <span style="color:var(--muted);font-size:12px">Adresse (placeholder) : Quartier &amp; Rue</span>
+            </div>
+            <div class="cart-item" style="grid-template-columns:1fr;">
+              <strong style="font-size:14px">🕒 Horaires</strong>
+              <span style="color:var(--muted);font-size:12px;line-height:1.5">Lun–Dim : 12:00 — 23:30</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="field-row">
+            <div>
+              <label for="name">Nom</label>
+              <input id="name" name="name" placeholder="Votre nom" />
+            </div>
+            <div>
+              <label for="phone">Téléphone</label>
+              <input id="phone" name="phone" placeholder="Votre téléphone" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Écrivez votre demande..."></textarea>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary-btn" type="button" id="sendContact">
+              Envoyer
+            </button>
+            <button class="secondary-btn" type="button" data-i18n="send_wa" data-fr="WhatsApp" data-ar="واتساب">WhatsApp</button>
+          </div>
+
+          <p id="contactStatus" style="margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.6"></p>
+        </div>
+
+        <div class="mapbox" data-animate>
+          <iframe
+            loading="lazy"
+            title="Google Maps"
+            src="https://www.google.com/maps?q=Casablanca%2C%20Morocco&output=embed"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" aria-label="Footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3 class="f-title">Dar Tacos &amp; Pizza</h3>
+            <p class="f-muted">Cuisine marocaine moderne à Casablanca. Tacos marocain, pizzas, sandwichs, burgers, paninis, boissons &amp; desserts.</p>
+            <div class="social" aria-label="Social media">
+              <a href="#" aria-label="Instagram">📸 Instagram</a>
+              <a href="#" aria-label="Facebook">📘 Facebook</a>
+              <a href="#" aria-label="TikTok">🎵 TikTok</a>
+              <a href="#" aria-label="YouTube">▶️ YouTube</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="f-title" style="font-size:16px">Navigation</h3>
+            <ul>
+              <li><a href="#home">Accueil</a></li>
+              <li><a href="#menu">Menu</a></li>
+              <li><a href="#about">À propos</a></li>
+              <li><a href="#gallery">Galerie</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="f-title" style="font-size:16px">Langues</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
+              <button class="pill" id="langFR" type="button" data-pressed="true" data-i18n="lang_fr">Français</button>
+              <button class="pill" id="langAR" type="button" data-pressed="false" data-i18n="lang_ar">العربية</button>
+            </div>
+            <p class="f-muted" style="margin-top:10px">Switch FR/AR avec direction RTL.</p>
+          </div>
+        </div>
+
+        <div class="copy">
+          <span>© <span id="year"></span> Dar Tacos &amp; Pizza. Tous droits réservés.</span>
+          <span>Design premium • Dark/Light • SEO • Mobile-first</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <div class="to-top to-top" aria-label="Back to top">
+      <div class="to-top" data-show="false">
+        <button type="button" title="Back to top">↑</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+  <script>
+    // small inline script: year + contact form placeholder (kept minimal for production UX)
+    document.getElementById('year')?.replaceWith(Object.assign(document.createElement('span'), { id: 'year', textContent: String(new Date().getFullYear()) }));
+
+    const sendBtn = document.getElementById('sendContact');
+    const status = document.getElementById('contactStatus');
+    sendBtn?.addEventListener('click', () => {
+      if (!status) return;
+      status.textContent = 'Merci ! Votre message a été préparé (placeholder). Connectez votre backend pour l’envoi réel.';
+    });
+
+    // Clear cart button wiring
+    const clearBtn = document.getElementById('clearCartBtn');
+    clearBtn?.addEventListener('click', () => {
+      try { localStorage.removeItem('dtp_cart_v1'); } catch {}
+      // Trigger re-render by dispatching a reload event
+      location.reload();
+    });
+  </script>
+</body>
+</html>
+
